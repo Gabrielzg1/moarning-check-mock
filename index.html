@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morning Check Mock - Teams</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://res.cdn.office.net/teams-js/2.25.0/js/MicrosoftTeams.min.js"></script>
+  </head>
+  <body class="bg-slate-100 text-slate-900 min-h-screen">
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <header class="mb-8">
+        <h1 class="text-3xl font-bold">Mock de Morning Check (Teams)</h1>
+        <p class="text-slate-600 mt-2">
+          Demonstração com dados fictícios, inicialização de contexto do Teams e impressão do token.
+        </p>
+      </header>
+
+      <section class="grid gap-4 md:grid-cols-3 mb-8">
+        <button id="btnInit" class="rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 font-semibold shadow">
+          1) Inicializar contexto
+        </button>
+        <button
+          id="btnToken"
+          class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 font-semibold shadow"
+        >
+          2) Obter token via Teams SDK
+        </button>
+        <button
+          id="btnMock"
+          class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 font-semibold shadow"
+        >
+          3) Carregar status dos servidores
+        </button>
+      </section>
+
+      <section class="grid gap-6 lg:grid-cols-2">
+        <article class="bg-white rounded-2xl shadow p-5 border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xl font-semibold">Contexto do Teams</h2>
+            <span id="sdkStatusBadge" class="text-xs px-2 py-1 rounded-full bg-slate-200 text-slate-700">
+              Não inicializado
+            </span>
+          </div>
+          <pre
+            id="contextOutput"
+            class="text-xs bg-slate-900 text-slate-100 p-4 rounded-xl overflow-auto min-h-48"
+          ></pre>
+        </article>
+
+        <article class="bg-white rounded-2xl shadow p-5 border border-slate-200">
+          <h2 class="text-xl font-semibold mb-3">Token (para backend/API)</h2>
+          <p class="text-sm text-slate-600 mb-3">
+            Em ambiente fora do Teams, um token fictício é usado para facilitar a apresentação.
+          </p>
+          <pre id="tokenOutput" class="text-xs bg-slate-900 text-lime-300 p-4 rounded-xl overflow-auto min-h-48"></pre>
+        </article>
+      </section>
+
+      <section class="mt-8 bg-white rounded-2xl shadow-lg p-5 border border-slate-200">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-semibold">Health Check - Infra Demo</h2>
+          <span id="summaryBadge" class="text-xs px-2 py-1 rounded-full bg-slate-200 text-slate-700">Sem dados</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left border-b border-slate-200 bg-slate-50">
+                <th class="py-3 px-3">Servidor</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3">Serviço</th>
+                <th class="py-3 px-3">Latência</th>
+                <th class="py-3 px-3">Última verificação</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="mt-8 text-xs text-slate-500">
+        Dica: para abrir no Teams, hospede localmente (localhost/https) e adicione como aba personalizada no app.
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
