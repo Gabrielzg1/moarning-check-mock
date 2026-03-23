@@ -1,12 +1,9 @@
 const contextOutput = document.getElementById("contextOutput");
 const tokenOutput = document.getElementById("tokenOutput");
 const tableBody = document.getElementById("tableBody");
+const cardBody = document.getElementById("cardBody");
 const sdkStatusBadge = document.getElementById("sdkStatusBadge");
 const summaryBadge = document.getElementById("summaryBadge");
-
-const btnInit = document.getElementById("btnInit");
-const btnToken = document.getElementById("btnToken");
-const btnMock = document.getElementById("btnMock");
 
 let teamsReady = false;
 let cachedContext = null;
@@ -134,6 +131,21 @@ function loadMockData() {
       <td class="py-3 px-3 text-slate-500">${check.ultimaVerificacao}</td>
     `;
     tableBody.appendChild(row);
+
+    const card = document.createElement("article");
+    card.className = "lg:hidden p-4 rounded-xl border border-slate-200 bg-slate-50 shadow-sm";
+    card.innerHTML = `
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-semibold text-slate-800">${check.servidor}</h3>
+        ${getStatusBadge(check.status)}
+      </div>
+      <div class="text-slate-700 text-sm">
+        <div><strong>Serviço:</strong> ${check.servico}</div>
+        <div><strong>Latência:</strong> ${check.latencia}</div>
+        <div><strong>Última verificação:</strong> ${check.ultimaVerificacao}</div>
+      </div>
+    `;
+    cardBody.appendChild(card);
   }
 
   const okCount = morningChecks.filter((item) => item.status === "OK").length;
@@ -143,9 +155,8 @@ function loadMockData() {
   summaryBadge.className = "text-xs px-2 py-1 rounded-full bg-violet-100 text-violet-700";
 }
 
-btnInit.addEventListener("click", initializeTeamsContext);
-btnToken.addEventListener("click", getTeamsToken);
-btnMock.addEventListener("click", loadMockData);
-
-initializeTeamsContext();
-loadMockData();
+window.addEventListener("DOMContentLoaded", async () => {
+  await initializeTeamsContext();
+  await getTeamsToken();
+  loadMockData();
+});

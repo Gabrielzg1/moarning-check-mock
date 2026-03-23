@@ -16,27 +16,16 @@
         </p>
       </header>
 
-      <section class="grid gap-4 md:grid-cols-3 mb-8">
-        <button id="btnInit" class="rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 font-semibold shadow">
-          1) Inicializar contexto
-        </button>
-        <button
-          id="btnToken"
-          class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 font-semibold shadow"
-        >
-          2) Obter token via Teams SDK
-        </button>
-        <button
-          id="btnMock"
-          class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 font-semibold shadow"
-        >
-          3) Carregar status dos servidores
-        </button>
+      <section class="mb-8 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        <p class="text-sm text-slate-600">
+          Iniciando automaticamente o contexto Teams + busca de token + dados de servidor. Esta demo está otimizada para
+          mobile e desktop.
+        </p>
       </section>
 
-      <section class="grid gap-6 lg:grid-cols-2">
-        <article class="bg-white rounded-2xl shadow p-5 border border-slate-200">
-          <div class="flex items-center justify-between mb-3">
+      <section class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <article class="w-full bg-white rounded-2xl shadow p-5 border border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3 gap-2">
             <h2 class="text-xl font-semibold">Contexto do Teams</h2>
             <span id="sdkStatusBadge" class="text-xs px-2 py-1 rounded-full bg-slate-200 text-slate-700">
               Não inicializado
@@ -63,8 +52,8 @@
           <span id="summaryBadge" class="text-xs px-2 py-1 rounded-full bg-slate-200 text-slate-700">Sem dados</span>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-sm">
+        <div id="tableWrapper" class="hidden lg:block overflow-x-auto rounded-xl border border-slate-200 max-w-full">
+          <table class="min-w-[480px] w-full text-sm">
             <thead>
               <tr class="text-left border-b border-slate-200 bg-slate-50">
                 <th class="py-3 px-3">Servidor</th>
@@ -77,6 +66,8 @@
             <tbody id="tableBody" class="divide-y divide-slate-100 bg-white"></tbody>
           </table>
         </div>
+
+        <div id="cardBody" class="grid gap-3 lg:hidden mt-4"></div>
       </section>
 
       <footer class="mt-8 text-xs text-slate-500">
